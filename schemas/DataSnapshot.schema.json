@@ -1,0 +1,459 @@
+{
+  "$defs": {
+    "ComputedMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "algorithm_version": {
+          "title": "Algorithm Version",
+          "type": "string"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window"
+        },
+        "input_refs": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Input Refs",
+          "type": "array"
+        },
+        "input_values": {
+          "default": [],
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Input Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "value",
+        "unit",
+        "reason",
+        "algorithm_version",
+        "input_refs"
+      ],
+      "title": "ComputedMetric",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        },
+        "publisher": {
+          "title": "Publisher",
+          "type": "string"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published At"
+        },
+        "available_at": {
+          "format": "date-time",
+          "title": "Available At",
+          "type": "string"
+        },
+        "time_precision": {
+          "enum": [
+            "instant",
+            "day",
+            "unknown"
+          ],
+          "title": "Time Precision",
+          "type": "string"
+        },
+        "period_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Start"
+        },
+        "period_end": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period End"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "license_scope": {
+          "title": "License Scope",
+          "type": "string"
+        },
+        "payload_json": {
+          "title": "Payload Json",
+          "type": "string"
+        },
+        "content_hash": {
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "upstream_content_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upstream Content Hash"
+        }
+      },
+      "required": [
+        "provider",
+        "source_url",
+        "publisher",
+        "fetched_at",
+        "published_at",
+        "available_at",
+        "time_precision",
+        "license_scope",
+        "payload_json",
+        "content_hash"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "SecurityCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "exchange_mic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exchange Mic"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "cik": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cik"
+        },
+        "status": {
+          "enum": [
+            "unverified",
+            "supported",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "security_type": {
+          "default": "unknown",
+          "title": "Security Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "ticker",
+        "name",
+        "exchange_mic",
+        "currency",
+        "region",
+        "cik",
+        "status",
+        "reason"
+      ],
+      "title": "SecurityCandidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "security": {
+      "$ref": "#/$defs/SecurityCandidate"
+    },
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "exchange_timezone": {
+      "default": "America/New_York",
+      "title": "Exchange Timezone",
+      "type": "string"
+    },
+    "last_complete_session": {
+      "format": "date",
+      "title": "Last Complete Session",
+      "type": "string"
+    },
+    "calendar_version": {
+      "title": "Calendar Version",
+      "type": "string"
+    },
+    "adjustment": {
+      "title": "Adjustment",
+      "type": "string"
+    },
+    "price": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Price"
+    },
+    "price_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Price At"
+    },
+    "price_currency": {
+      "title": "Price Currency",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/ComputedMetric"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "missing": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing",
+      "type": "array"
+    },
+    "quality": {
+      "enum": [
+        "sufficient",
+        "insufficient"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "data-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "is_example": {
+      "default": false,
+      "title": "Is Example",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "security",
+    "as_of",
+    "last_complete_session",
+    "calendar_version",
+    "adjustment",
+    "price",
+    "price_at",
+    "price_currency",
+    "evidence",
+    "metrics",
+    "missing",
+    "quality"
+  ],
+  "title": "DataSnapshot",
+  "type": "object"
+}

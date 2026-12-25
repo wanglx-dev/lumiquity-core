@@ -1,0 +1,721 @@
+{
+  "$defs": {
+    "Assessment": {
+      "additionalProperties": false,
+      "properties": {
+        "stance": {
+          "enum": [
+            "watch",
+            "wait",
+            "avoid",
+            "insufficient"
+          ],
+          "title": "Stance",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "evidence_quality": {
+          "enum": [
+            "complete",
+            "partial",
+            "insufficient"
+          ],
+          "title": "Evidence Quality",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stance",
+        "summary",
+        "reasons",
+        "risks",
+        "evidence_quality"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "format": "uuid",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "format": "uuid",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "source_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Source Url",
+          "type": "string"
+        },
+        "publisher": {
+          "title": "Publisher",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published At"
+        },
+        "available_at": {
+          "format": "date-time",
+          "title": "Available At",
+          "type": "string"
+        },
+        "content_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "locations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locations",
+          "type": "array"
+        },
+        "headline_figures": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Headline Figures",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "snapshot_id",
+        "source_url",
+        "publisher",
+        "published_at",
+        "available_at",
+        "content_hash",
+        "locations"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "fact",
+            "inference",
+            "scenario"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "metric_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Metric Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "kind",
+        "text",
+        "evidence_ids",
+        "metric_ids"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Debate": {
+      "additionalProperties": false,
+      "properties": {
+        "bull": {
+          "$ref": "#/$defs/NodeOutput"
+        },
+        "bear": {
+          "$ref": "#/$defs/NodeOutput"
+        },
+        "unresolved_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unresolved Questions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "bull",
+        "bear",
+        "unresolved_questions"
+      ],
+      "title": "Debate",
+      "type": "object"
+    },
+    "NodeOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "skipped",
+            "insufficient"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "missing_inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Inputs",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "contradictions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "summary",
+        "claims",
+        "risks",
+        "missing_inputs",
+        "assumptions",
+        "contradictions"
+      ],
+      "title": "NodeOutput",
+      "type": "object"
+    },
+    "ReportNumber": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "currency",
+            "percent",
+            "ratio",
+            "count",
+            "shares"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z]{3}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "period": {
+          "minLength": 1,
+          "title": "Period",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "algorithm_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Algorithm Version"
+        },
+        "inputs": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "status",
+        "value",
+        "unit",
+        "currency",
+        "period",
+        "as_of",
+        "evidence_ids",
+        "algorithm_version",
+        "inputs",
+        "assumptions",
+        "unavailable_reason"
+      ],
+      "title": "ReportNumber",
+      "type": "object"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "skipped",
+            "insufficient"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/Claim"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "missing_inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Inputs",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "contradictions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contradictions",
+          "type": "array"
+        },
+        "numbers": {
+          "items": {
+            "$ref": "#/$defs/ReportNumber"
+          },
+          "title": "Numbers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "summary",
+        "claims",
+        "risks",
+        "missing_inputs",
+        "assumptions",
+        "contradictions",
+        "numbers"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "ReportSecurity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        },
+        "exchange": {
+          "title": "Exchange",
+          "type": "string"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "ticker",
+        "exchange",
+        "currency"
+      ],
+      "title": "ReportSecurity",
+      "type": "object"
+    },
+    "ReportSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "price_type": {
+          "enum": [
+            "daily_close",
+            "delayed",
+            "realtime",
+            "unavailable"
+          ],
+          "title": "Price Type",
+          "type": "string"
+        },
+        "price_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Price At"
+        },
+        "price_metric_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Price Metric Id"
+        },
+        "financial_periods": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Financial Periods",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "as_of",
+        "price_type",
+        "price_at",
+        "price_metric_id",
+        "financial_periods"
+      ],
+      "title": "ReportSnapshot",
+      "type": "object"
+    },
+    "Sections": {
+      "additionalProperties": false,
+      "properties": {
+        "fundamentals": {
+          "$ref": "#/$defs/ReportSection"
+        },
+        "valuation": {
+          "$ref": "#/$defs/ReportSection"
+        },
+        "news": {
+          "$ref": "#/$defs/ReportSection"
+        },
+        "sentiment": {
+          "$ref": "#/$defs/ReportSection"
+        },
+        "market": {
+          "$ref": "#/$defs/ReportSection"
+        }
+      },
+      "required": [
+        "fundamentals",
+        "valuation",
+        "news",
+        "sentiment",
+        "market"
+      ],
+      "title": "Sections",
+      "type": "object"
+    },
+    "TradePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "available",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "entry_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Entry Conditions",
+          "type": "array"
+        },
+        "exit_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exit Conditions",
+          "type": "array"
+        },
+        "invalidation": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Invalidation",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "entry_conditions",
+        "exit_conditions",
+        "invalidation",
+        "assumptions"
+      ],
+      "title": "TradePlan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "security": {
+      "$ref": "#/$defs/ReportSecurity"
+    },
+    "research_scope": {
+      "title": "Research Scope",
+      "type": "string"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/ReportSnapshot"
+    },
+    "assessment": {
+      "$ref": "#/$defs/Assessment"
+    },
+    "sections": {
+      "$ref": "#/$defs/Sections"
+    },
+    "debate": {
+      "$ref": "#/$defs/Debate"
+    },
+    "trade_plan": {
+      "$ref": "#/$defs/TradePlan"
+    },
+    "risk_checks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Risk Checks",
+      "type": "array"
+    },
+    "missing_data": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Data",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "is_example": {
+      "default": false,
+      "title": "Is Example",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "security",
+    "research_scope",
+    "snapshot",
+    "assessment",
+    "sections",
+    "debate",
+    "trade_plan",
+    "risk_checks",
+    "missing_data",
+    "citations"
+  ],
+  "title": "ReportV1",
+  "type": "object"
+}

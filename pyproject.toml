@@ -1,0 +1,113 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lumiquity-core"
+version = "0.1.0.dev4"
+description = "Check citations and reconcile financial research reports against a fixed snapshot"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+requires-python = ">=3.12,<3.15"
+dependencies = ["pydantic>=2.10,<3"]
+keywords = ["evidence", "provenance", "citations", "financial-research", "workflows"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff", "mypy", "hatchling>=1.27,<2"]
+
+# List reviewed paths explicitly. Update both targets when adding a runtime module.
+[tool.hatch.build.targets.wheel]
+sources = ["src"]
+include = [
+    "/src/lumiquity_core/__init__.py",
+    "/src/lumiquity_core/agents/__init__.py",
+    "/src/lumiquity_core/errors.py",
+    "/src/lumiquity_core/evidence/__init__.py",
+    "/src/lumiquity_core/models/__init__.py",
+    "/src/lumiquity_core/models/agent.py",
+    "/src/lumiquity_core/models/data.py",
+    "/src/lumiquity_core/models/report.py",
+    "/src/lumiquity_core/providers/__init__.py",
+    "/src/lumiquity_core/providers/data.py",
+    "/src/lumiquity_core/providers/llm.py",
+    "/src/lumiquity_core/providers/transport.py",
+    "/src/lumiquity_core/py.typed",
+    "/src/lumiquity_core/reports/__init__.py",
+    "/src/lumiquity_core/reports/builder.py",
+    "/src/lumiquity_core/testing/__init__.py",
+    "/src/lumiquity_core/testing/demo.py",
+    "/src/lumiquity_core/utils/__init__.py",
+    "/src/lumiquity_core/utils/serialization.py",
+    "/src/lumiquity_core/workflows/__init__.py",
+    "/src/lumiquity_core/workflows/checkpoint.py",
+    "/src/lumiquity_core/workflows/executor.py",
+    "/src/lumiquity_core/workflows/graph.py",
+    "/src/lumiquity_core/workflows/langgraph.py",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/.gitignore",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+    "/README.md",
+    "/REPORT_CONTRACT.md",
+    "/SECURITY.md",
+    "/THIRD_PARTY.md",
+    "/examples/check_evidence.py",
+    "/examples/offline_research.py",
+    "/pyproject.toml",
+    "/schemas/DataSnapshot.schema.json",
+    "/schemas/ReportV1.schema.json",
+    "/src/lumiquity_core/__init__.py",
+    "/src/lumiquity_core/agents/__init__.py",
+    "/src/lumiquity_core/errors.py",
+    "/src/lumiquity_core/evidence/__init__.py",
+    "/src/lumiquity_core/models/__init__.py",
+    "/src/lumiquity_core/models/agent.py",
+    "/src/lumiquity_core/models/data.py",
+    "/src/lumiquity_core/models/report.py",
+    "/src/lumiquity_core/providers/__init__.py",
+    "/src/lumiquity_core/providers/data.py",
+    "/src/lumiquity_core/providers/llm.py",
+    "/src/lumiquity_core/providers/transport.py",
+    "/src/lumiquity_core/py.typed",
+    "/src/lumiquity_core/reports/__init__.py",
+    "/src/lumiquity_core/reports/builder.py",
+    "/src/lumiquity_core/testing/__init__.py",
+    "/src/lumiquity_core/testing/demo.py",
+    "/src/lumiquity_core/utils/__init__.py",
+    "/src/lumiquity_core/utils/serialization.py",
+    "/src/lumiquity_core/workflows/__init__.py",
+    "/src/lumiquity_core/workflows/checkpoint.py",
+    "/src/lumiquity_core/workflows/executor.py",
+    "/src/lumiquity_core/workflows/graph.py",
+    "/src/lumiquity_core/workflows/langgraph.py",
+    "/tests/test_examples.py",
+    "/tests/test_models.py",
+    "/tests/test_phase2.py",
+    "/tests/test_providers.py",
+    "/tests/test_workflows.py",
+    "/uv.lock",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E","F","I","UP","B"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
