@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.25"
+          enable-cache: false
+      - name: Install locked dependencies
+        run: uv sync --locked --no-install-project --python "${{ matrix.python }}"
+      - name: Check style and types
+        if: matrix.python == '3.14'
+        run: |
+          .venv/bin/ruff check . .github/check_archives.py
+          .venv/bin/ruff format --check . .github/check_archives.py
+          .venv/bin/mypy src
+      - name: Build offline and verify archives
+        run: |
+          uv build --offline --no-build-isolation --python .venv/bin/python
+          .venv/bin/python -I .github/check_archives.py
+          uv pip install --offline --no-deps --python .venv/bin/python dist/*.whl
+          uv pip check --python .venv/bin/python
+      - name: Test the installed wheel
+        run: |
+          .venv/bin/python -I -m pytest -q
+          .venv/bin/python -I examples/check_evidence.py
+      - name: Verify deterministic checkpoint replay
+        run: |
+          work=$(mktemp -d)
+          for run in 1 2; do
+            .venv/bin/python -I -m lumiquity_core.testing.demo --checkpoints "$work/cache" \
+              > "$work/$run.json" 2> "$work/$run.log"
+          done
+          grep -Fx 'FakeGateway calls: 2' "$work/1.log"
+          grep -Fx 'FakeGateway calls: 0' "$work/2.log"
+          cmp "$work/1.json" "$work/2.json"

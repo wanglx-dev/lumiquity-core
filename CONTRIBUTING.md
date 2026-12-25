@@ -30,6 +30,23 @@ When adding a file for distribution, update the explicit source archive list in
 `pyproject.toml`. Add runtime files to the wheel list too. Inspect both archives
 before proposing a release. Keep local working files outside the package.
 
+## Reproduce CI
+
+CI uses uv 0.11.25 with the committed lockfile. In a clean checkout on Linux
+or macOS, choose one supported Python version and run the following commands.
+Use a disposable environment because this replaces the editable install.
+
+```sh
+uv sync --locked --python 3.12 --no-install-project
+uv build --offline --no-build-isolation --python .venv/bin/python
+.venv/bin/python -I .github/check_archives.py
+uv pip install --python .venv/bin/python --offline --no-deps dist/*.whl
+.venv/bin/python -I -m pytest -q
+```
+
+Start with an empty `dist/` directory. The archive check expects exactly one
+source distribution and one wheel. Restore editable mode with `uv sync --locked`.
+
 ## What makes a useful patch
 
 - Keep a change focused on one behavior. Start with a failing synthetic test.

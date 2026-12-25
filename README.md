@@ -1,10 +1,12 @@
 # Lumiquity Core
 
+[![CI](https://github.com/wanglx-dev/lumiquity-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wanglx-dev/lumiquity-core/actions/workflows/ci.yml)
+
 Check the numbers and citations in a financial research report against the
 snapshot used to write it. Run the checks in a Python script, in a test, or at
 each step of an asynchronous workflow.
 
-**Python 3.12–3.14** · **Pydantic v2** · **Apache-2.0** · **Pre-release**
+**Python 3.12–3.14** · **Pydantic v2** · **Apache-2.0** · **0.1.0rc1 · Release candidate**
 
 A sales figure changes from **$840.00** to **$8,400.00**. Both values parse as
 decimals. Which one came from the disclosure? The example below catches the edit
@@ -21,9 +23,12 @@ disclosure.
 
 ## Try it locally
 
-From the source directory, in a virtual environment with Python 3.12, 3.13 or 3.14, run
+Use a fresh virtual environment with Python 3.12, 3.13 or 3.14.
+Start with a source checkout. If you already have one, skip the first two commands.
 
 ```sh
+git clone https://github.com/wanglx-dev/lumiquity-core.git
+cd lumiquity-core
 python -m pip install .
 python examples/check_evidence.py
 ```
