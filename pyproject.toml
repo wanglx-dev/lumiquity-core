@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lumiquity-core"
-version = "0.1.0rc1"
+version = "0.1.0"
 description = "Check citations and reconcile financial research reports against a fixed snapshot"
 readme = "README.md"
 license = "Apache-2.0"
@@ -14,7 +14,7 @@ dependencies = ["pydantic>=2.10,<3"]
 keywords = ["evidence", "provenance", "citations", "financial-research", "workflows"]
 classifiers = [
     "Private :: Do Not Upload",
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",

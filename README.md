@@ -6,7 +6,7 @@ Check the numbers and citations in a financial research report against the
 snapshot used to write it. Run the checks in a Python script, in a test, or at
 each step of an asynchronous workflow.
 
-**Python 3.12–3.14** · **Pydantic v2** · **Apache-2.0** · **0.1.0rc1 · Release candidate**
+**Python 3.12–3.14** · **Pydantic v2** · **Apache-2.0** · **0.1.0**
 
 A sales figure changes from **$840.00** to **$8,400.00**. Both values parse as
 decimals. Which one came from the disclosure? The example below catches the edit

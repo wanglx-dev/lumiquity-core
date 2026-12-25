@@ -2,14 +2,16 @@
 
 ## Unreleased
 
-### 0.1.0rc1
+## 0.1.0
 
 - Added CI on Linux for Python 3.12, 3.13 and 3.14. Each job installs the
   built wheel, runs the test suite and compares fresh and replayed reports.
 - Added archive checks for unexpected files, missing license texts and
   differences between source and packaged modules.
-- The candidate keeps the V1 report and snapshot formats from 0.1.0.dev4.
+- This release keeps the V1 report and snapshot formats from 0.1.0.dev4.
   No runtime behavior changes are intended.
+
+## Earlier development snapshots
 
 ### 0.1.0.dev4
 
